@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKSHOP - ศูนย์รวมรองเท้าฟุตซอล</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+    <link rel="stylesheet" href="bankshop-branding.css">
+    <link rel="stylesheet" href="navbar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        /* --- UI Enhancements --- */
+
+        /* Navbar styling on scroll - seanual style */
+        #navbar.scrolled {
+            background: linear-gradient(180deg, rgba(7, 16, 40, 0.95), rgba(4, 6, 21, 0.9));
+            backdrop-filter: blur(16px) saturate(200%);
+            box-shadow: 0 8px 32px rgba(2, 6, 23, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Navbar buttons - seanual style */
+        .login-btn,
+        .logout-btn,
+        .cart-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(.2, .9, .25, 1);
+        }
+
+        .login-btn::before,
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .login-btn:hover::before,
+        .logout-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cart-btn {
+            background: transparent !important;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.35s cubic-bezier(.2, .9, .25, 1);
+        }
+
+        .cart-btn:hover {
+            background: rgba(124, 58, 237, 0.1) !important;
+            transform: translateY(-2px) scale(1.1);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll-reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced product card hover effect - seanual style */
+        .products-grid .product-card:hover {
+            transform: translateY(-14px) rotateZ(-0.3deg);
+            box-shadow: 0 32px 90px rgba(2, 6, 23, 0.7), 0 0 0 1px rgba(124, 58, 237, 0.1);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        /* --- Login Modal Enhancements (modernized) --- */
+        #loginModal .modal-content {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 250, 250, 0.98) 100%);
+            color: #1f2933;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(15, 23, 42, 0.06);
+            animation: zoomIn 0.28s cubic-bezier(.2, .9, .3, 1);
+            padding: 28px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        #loginModal .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        #loginModal h2 {
+            color: #0f1720;
+            font-weight: 800;
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        #loginModal p.helper {
+            margin: 6px 0 12px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        #loginModal input[type="text"],
+        #loginModal input[type="password"] {
+            background-color: #fff;
+            color: #0f1720;
+            border: 1px solid #e6eef6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02);
+            transition: box-shadow 0.18s, border-color 0.18s, transform 0.12s;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        #loginModal input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        #loginModal input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .login-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .login-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary-link {
+            background: transparent;
+            border: 1px solid #e6eef6;
+            color: #0f1720;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Tabs styles */
+        .login-tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #F7C548;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background: rgba(247, 197, 72, 0.2);
+            border-radius: 5px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Notifications UI */
+        .notif-icon {
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+            color: #fff;
+            margin-right: 8px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #e74c3c;
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notification-center {
+            position: absolute;
+            right: 10px;
+            top: 56px;
+            width: 320px;
+            background: #fff;
+            color: #222;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 9999;
+            max-height: 400px;
+            overflow: auto;
+        }
+
+        .notification-center .notif-item {
+            padding: 10px;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .notification-center .notif-item.read {
+            opacity: 0.6;
+        }
+
+        .notification-center .notif-item .notif-time {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Music Control Button - seanual style */
+        .music-control-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(.2, .9, .25, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .music-control-btn:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .music-control-btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .music-control-btn.muted {
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.8), rgba(100, 116, 139, 0.8));
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-control-btn.muted:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .music-control-btn.playing {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- Background Music Player - YouTube -->
+    <!-- ใช้ YouTube IFrame API เพื่อเล่นเพลง -->
+    <div id="youtube-player" style="display: none;"></div>
+
+    <!-- Fallback: HTML5 Audio (ถ้า YouTube API ไม่ทำงาน) -->
+    <audio id="bgMusic" loop preload="auto" style="display: none;">
+        <!-- ใช้ direct audio URL จาก YouTube (ต้องใช้ service แปลง) -->
+        <!-- หรือใช้ไฟล์ local -->
+    </audio>
+
+    <!-- Music Control Button -->
+    <button id="musicToggle" class="music-control-btn" onclick="toggleMusic()" title="เปิด/ปิดเสียง">
+        <i class="fas fa-volume-up" id="musicIcon"></i>
+    </button>
+
+    <div id="notificationArea"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">BANKSHOP</span>
+            </div>
+
+            <!-- Main Menu -->
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link"><i class="fas fa-home"></i> หน้าแรก</a></li>
+                <li><a href="#products" class="nav-link"><i class="fas fa-shoe-prints"></i> สินค้า</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> ติดต่อ</a></li>
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="nav-actions">
+                <!-- Login Button (when not logged in) -->
+                <div id="loginSection" class="nav-auth">
+                    <button class="nav-login-btn" onclick="openModal('loginModal')">
+                        <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+                    </button>
+                </div>
+
+                <!-- User Section (when logged in) -->
+                <div id="userSection" class="nav-user" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userNameDisplay"></span>
+                    </div>
+                    <button class="nav-orders-btn" onclick="showMyOrders()">
+                        <i class="fas fa-box"></i> คำสั่งซื้อ
+                    </button>
+                    <button class="nav-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> ออก
+                    </button>
+                </div>
+
+                <!-- Admin Button -->
+                <div id="adminSection" style="display: none;">
+                    <button class="nav-admin-btn" onclick="goToAdmin()">
+                        <i class="fas fa-cog"></i> Admin
+                    </button>
+                </div>
+
+                <!-- Cart Button -->
+                <button class="nav-cart-btn" onclick="openModal('cartModal')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="brand-badge">รองเท้าฟุตซอลของแท้ 100%</div>
+            <h1>ปลดปล่อยศักยภาพในสนาม</h1>
+            <p>รวมรองเท้าฟุตซอลแบรนด์ดัง Breaker, Nike, Pan, Joma คุณภาพระดับโปร พร้อมส่งทั่วไทย</p>
+            <a href="#products" class="cta-button">🔥 เลือกรองเท้าของคุณ</a>
+        </div>
+    </section>
+
+    <!-- Promotions / Announce carousel (Seanual-like) -->
+    <section class="promotions-section" id="promotions" style="padding:18px 20px;">
+        <div class="promotions-inner" style="max-width:1100px;margin:0 auto;">
+            <h2 class="section-title reveal">โปรโมชั่นและข่าวสาร</h2>
+            <div id="promoCarousel" class="promo-carousel" aria-live="polite">
+                <!-- populated by script.js -> renderPromotions() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent orders ticker -->
+    <section class="recent-orders" id="recentOrdersSection"
+        style="padding:8px 20px;background:linear-gradient(90deg,#0f1724,#071028);">
+        <div style="max-width:1100px;margin:0 auto;color:var(--text);display:flex;align-items:center;gap:12px;">
+            <strong style="color:#ffd966">รายการสั่งซื้อล่าสุด</strong>
+            <!-- Modal Login - Modern Design -->
+            <div class="modal" id="loginModal">
+                <div class="modal-content"
+                    style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; max-width: 420px; padding: 0; overflow: hidden;">
+                    <button class="close-modal" onclick="closeModal('loginModal')" aria-label="ปิด"
+                        style="position:absolute; top:15px; right:15px; background:none; border:none; color:#94a3b8; font-size:24px; cursor:pointer; z-index:10;">&times;</button>
+
+                    <!-- Header with gradient -->
+                    <div
+                        style="background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); padding: 30px 25px; text-align: center;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 28px;">⚽</span>
+                        </div>
+                        <h2 style="margin: 0; color: #fff; font-size: 1.5rem; font-weight: 700;">BANKSHOP</h2>
+                        <p style="margin: 8px 0 0; color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                            ยินดีต้อนรับสู่ร้านรองเท้าฟุตซอล</p>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="login-tabs" role="tablist"
+                        style="display: flex; background: rgba(0,0,0,0.2); margin: 0;">
+                        <button class="tab-btn active" onclick="switchLoginTab('tab-login', event)" role="tab"
+                            style="flex: 1; padding: 14px; background: transparent; border: none; color: #fff; font-weight: 600; cursor: pointer; border-bottom: 2px solid #7c3aed;">เข้าสู่ระบบ</button>
+                        <button class="tab-btn" onclick="switchLoginTab('tab-register', event)" role="tab"
+                            style="flex: 1; padding: 14px; background: transparent; border: none; color: #94a3b8; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent;">สมัครสมาชิก</button>
+                    </div>
+
+                    <!-- Tab Login -->
+                    <div id="tab-login" class="tab-pane active" style="padding: 25px;">
+                        <form onsubmit="handleLogin(event)" class="auth-form">
+                            <div style="margin-bottom: 16px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">ชื่อผู้ใช้งาน</label>
+                                <input type="text" id="loginUsername" placeholder="กรอกชื่อผู้ใช้" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 16px; position: relative;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">รหัสผ่าน</label>
+                                <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่าน" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">
+                                    <input type="checkbox" id="rememberMe" style="accent-color: #7c3aed;"> จดจำฉัน
+                                </label>
+                                <a href="#" onclick="alert('กรุณาติดต่อแอดมิน')"
+                                    style="color: #7c3aed; font-size: 0.85rem; text-decoration: none;">ลืมรหัสผ่าน?</a>
+                            </div>
+
+                            <button type="submit"
+                                style="width: 100%; padding: 14px; background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); border: none; border-radius: 10px; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">เข้าสู่ระบบ</button>
+
+                            <div
+                                style="margin-top: 16px; padding: 12px; background: rgba(124,58,237,0.1); border-radius: 10px; border: 1px solid rgba(124,58,237,0.2);">
+                                <p style="margin: 0; color: #a78bfa; font-size: 0.8rem; text-align: center;">
+                                    📝 <strong>ทดสอบ:</strong> ผู้ใช้ <code
+                                        style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">admin</code>
+                                    / รหัส <code
+                                        style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">123456</code>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab Register -->
+                    <div id="tab-register" class="tab-pane" style="padding: 25px; display: none;">
+                        <form onsubmit="handleRegister(event)" class="auth-form">
+                            <div style="margin-bottom: 14px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">ชื่อผู้ใช้งาน</label>
+                                <input type="text" id="registerUsername" placeholder="3-20 ตัวอักษร" minlength="3"
+                                    maxlength="20" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 14px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">ชื่อ-นามสกุล</label>
+                                <input type="text" id="registerFullName" placeholder="กรอกชื่อจริง" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 14px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">อีเมล</label>
+                                <input type="email" id="registerEmail" placeholder="example@email.com" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 14px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">รหัสผ่าน</label>
+                                <input type="password" id="registerPassword" placeholder="อย่างน้อย 6 ตัวอักษร"
+                                    minlength="6" required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label
+                                    style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 6px;">ยืนยันรหัสผ่าน</label>
+                                <input type="password" id="registerPasswordConfirm" placeholder="กรอกรหัสผ่านอีกครั้ง"
+                                    required
+                                    style="width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                            </div>
+
+                            <button type="submit"
+                                style="width: 100%; padding: 14px; background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); border: none; border-radius: 10px; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;">สมัครสมาชิก</button>
+
+                            <p style="text-align: center; margin-top: 16px; color: #94a3b8; font-size: 0.9rem;">
+                                มีบัญชีแล้ว? <a href="#" onclick="switchLoginTab('tab-login', event)"
+                                    style="color: #7c3aed; text-decoration: none; font-weight: 600;">เข้าสู่ระบบ</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recentOrders" style="flex:1; overflow:hidden; white-space:nowrap;"></div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2 class="section-title reveal">สินค้าทั้งหมด</h2>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all')">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterProducts('breaker')">BREAKER</button>
+            <button class="filter-btn" onclick="filterProducts('nike')">NIKE</button>
+            <button class="filter-btn" onclick="filterProducts('pan')">PAN</button>
+            <button class="filter-btn" onclick="filterProducts('joma')">JOMA</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>BANKSHOP</h3>
+                <p>ศูนย์รวมรองเท้าฟุตซอลแบรนด์ดัง ของแท้ 100% พร้อมส่งทั่วประเทศ</p>
+            </div>
+            <div class="footer-column">
+                <h4>เมนูหลัก</h4>
+                <ul>
+                    <li><a href="#home">หน้าแรก</a></li>
+                    <li><a href="#products">สินค้า</a></li>
+                    <li><a href="#promotions">โปรโมชั่น</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>ติดต่อเรา</h4>
+                <p>Line ID: banknx_xz27<br>Email: contact@bankshop.example.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 BANKSHOP. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+            <h2>ตะกร้าสินค้า</h2>
+            <div id="cartItemsList" class="cart-list">
+                <!-- ตัวอย่างรายการสินค้าในตะกร้า (จะถูกสร้างโดย JavaScript) -->
+                <!-- 
+                <div class="cart-item">
+                    <img src="path/to/image.jpg" alt="Product Name">
+                    <div class="item-details">
+                        <p>Product Name</p>
+                        <p>ราคา: ฿1500</p>
+                        <div class="quantity-controls">
+                            <button onclick="updateQuantity(productId, -1)">-</button>
+                            <span>1</span>
+                            <button onclick="updateQuantity(productId, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(productId)">&times;</button>
+                </div> 
+                -->
+            </div>
+            <div class="cart-summary">
+                <div class="coupon-section">
+                    <input type="text" id="couponCode" placeholder="ใส่โค้ดส่วนลด">
+                    <button onclick="applyCoupon()">ใช้โค้ด</button>
+                </div>
+                <hr>
+                <p>ราคารวม: <span id="cartSubtotal">฿0</span></p>
+                <p>ค่าจัดส่ง: <span id="shippingCost">฿0</span></p>
+                <p>ส่วนลด: <span id="discountAmount">฿0</span></p>
+                <h3>ยอดชำระสุทธิ: <span id="cartTotalDisplay">฿0</span></h3>
+                <button class="submit-btn" onclick="proceedToCheckout()">ชำระเงิน</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" onclick="closeModal('paymentModal')">&times;</span>
+            <h2>ชำระเงิน</h2>
+            <div class="checkout-grid">
+                <div class="checkout-form">
+                    <h3>ที่อยู่จัดส่ง</h3>
+                    <form id="checkoutForm" onsubmit="handlePayment(event)">
+                        <input type="text" id="customerName" placeholder="ชื่อ-นามสกุล" required>
+                        <input type="text" id="customerAddress" placeholder="ที่อยู่จัดส่ง" required>
+                        <input type="tel" id="customerPhone" placeholder="เบอร์โทรศัพท์" required>
+
+                        <h3 style="margin-top:20px;">วิธีการจัดส่ง</h3>
+                        <div class="shipping-options">
+                            <label><input type="radio" name="shipping" value="standard"
+                                    onchange="updateShippingCost(50)" checked> Standard (5-7 วัน) - ฿50</label>
+                            <label><input type="radio" name="shipping" value="express"
+                                    onchange="updateShippingCost(100)"> Express (1-2 วัน) - ฿100</label>
+                        </div>
+
+                        <h3 style="margin-top:20px;">วิธีการชำระเงิน</h3>
+                        <div class="payment-options">
+                            <label><input type="radio" name="payment" value="cod" checked> เก็บเงินปลายทาง</label>
+                            <label><input type="radio" name="payment" value="transfer"> โอนเงินผ่านธนาคาร</label>
+                        </div>
+
+                        <div id="transferInfo"
+                            style="display:none; margin-top:10px; padding:10px; background:#f0f0f0; border-radius:5px;">
+                            <p>ธนาคารกสิกรไทย: 193-8-76714-5</p>
+                            <p>ชื่อบัญชี: จตุพิธพร แก้วเนตร</p>
+                            <small>กรุณาแนบสลิปในแชทหลังจากสั่งซื้อ</small>
+                        </div>
+
+                        <button type="submit" class="submit-btn" style="margin-top: 20px;">ยืนยันคำสั่งซื้อ</button>
+                    </form>
+                </div>
+                <div class="checkout-summary">
+                    <h3>สรุปรายการ</h3>
+                    <div id="checkoutItemsList"></div>
+                    <hr>
+                    <p>ราคารวม: <span id="checkoutSubtotal">฿0</span></p>
+                    <p>ค่าจัดส่ง: <span id="checkoutShipping">฿0</span></p>
+                    <p>ส่วนลด: <span id="checkoutDiscount">฿0</span></p>
+                    <div class="total-price">ยอดชำระสุทธิ: <span id="checkoutTotalDisplay">฿0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productDetailModal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" onclick="closeModal('productDetailModal')">&times;</span>
+            <div id="productDetailContent" class="product-detail-grid">
+                <!-- Content will be injected by JavaScript -->
+                <!-- Example Structure:
+                <div class="product-detail-image">
+                    <img src="..." alt="Product Name">
+                </div>
+                <div class="product-detail-info">
+                    <h2>Product Name</h2>
+                    <p class="price">฿3,200</p>
+                    <p class="description">รายละเอียดสินค้า...</p>
+                    <div class="size-selector">
+                        <label for="detail-size">Size:</label>
+                        <select id="detail-size">...</select>
+                    </div>
+                    <button class="uiverse-button">เพิ่มลงตะกร้า</button>
+                </div>
+                -->
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div class="modal" id="myOrdersModal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" onclick="closeModal('myOrdersModal')">&times;</span>
+            <h2>คำสั่งซื้อของฉัน</h2>
+            <div id="myOrdersContent">
+                <!-- orders will be rendered here by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Area -->
+    <div id="notificationArea"
+        style="position: fixed; top: 80px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px;">
+    </div>
+
+    <style>
+        .notification {
+            padding: 14px 24px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+    </style>
+
+    <script src="notifications.js"></script>
+    <script src="users.js"></script>
+    <script src="script.js"></script>
+    <script src="ui-effects.js"></script>
+    <script>
+        // --- UI Enhancement Scripts ---
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Navbar style change on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Scroll-reveal animations
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        function switchLoginTab(tabId, evt) {
+            const tabs = document.querySelectorAll('.tab-pane');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                tab.style.display = 'none';
+            });
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.add('active');
+                target.style.display = 'block';
+            }
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.borderBottom = '2px solid transparent';
+                btn.style.color = '#94a3b8';
+            });
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+                evt.currentTarget.style.borderBottom = '2px solid #7c3aed';
+                evt.currentTarget.style.color = '#fff';
+            }
+        }
+
+        function toggleInputVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (btn) btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                if (btn) btn.textContent = '👁️';
+            }
+            input.focus();
+        }
+    </script>
+</body>
+
+</html>

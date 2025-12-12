@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKSHOP - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+    <link rel="stylesheet" href="admin-modern.css">
+
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">🏪 BANKSHOP Admin</div>
+            <ul class="admin-menu">
+                <li><button class="active" onclick="showSection('dashboard')"><i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span></button></li>
+                <li><button onclick="showSection('products')"><i class="fas fa-box-open"></i>
+                        <span>จัดการสินค้า</span></button></li>
+                <li><button onclick="showSection('stock')"><i class="fas fa-warehouse"></i>
+                        <span>จัดการสต็อก</span></button></li>
+                <li><button onclick="showSection('orders')"><i class="fas fa-receipt"></i>
+                        <span>ดูคำสั่งซื้อ</span></button></li>
+                <li><button onclick="showSection('users')"><i class="fas fa-users"></i> <span>ผู้ใช้งาน</span></button>
+                </li>
+            </ul>
+            <button class="logout-btn" onclick="adminLogout()">🚪 ออกจากระบบ</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard -->
+            <section id="dashboard" class="admin-section active">
+                <div class="admin-header">
+                    <h1>📊 Dashboard</h1>
+                    <div class="controls">
+                        <button class="sidebar-toggle" id="sidebarToggle" title="ซ่อน/แสดงเมนู">☰</button>
+                        <div id="notificationArea" style="position:relative; min-width:120px; text-align:right;"></div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>สินค้าทั้งหมด</h3>
+                        <div class="number" id="totalProducts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>คำสั่งซื้อ</h3>
+                        <div class="number" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>ยอดขาย</h3>
+                        <div class="number" id="totalSales">฿0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>สมาชิก</h3>
+                        <div class="number" id="totalUsers">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Management -->
+            <section id="products" class="admin-section">
+                <div class="admin-header">
+                    <h1>📦 จัดการสินค้า</h1>
+                </div>
+
+                <div class="form-card">
+                    <h2>➕ เพิ่มสินค้าใหม่</h2>
+                    <form onsubmit="addProduct(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ชื่อสินค้า</label>
+                                <input type="text" id="productName" placeholder="เช่น Nike Phantom GT" required>
+                            </div>
+                            <div class="form-group">
+                                <label>แบรนด์</label>
+                                <select id="productBrand" required>
+                                    <option value="">เลือกแบรนด์</option>
+                                    <option value="breaker">BREAKER</option>
+                                    <option value="nike">NIKE</option>
+                                    <option value="pan">PAN</option>
+                                    <option value="joma">JOMA</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ราคา (บาท)</label>
+                                <input type="number" id="productPrice" placeholder="3200" required min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>จำนวนสต็อก</label>
+                                <input type="number" id="productStock" placeholder="10" required min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>รายละเอียดสินค้า</label>
+                            <textarea id="productDescription" placeholder="รายละเอียดสินค้า..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>URL รูปภาพ</label>
+                            <input type="url" id="productImage" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ไซส์ที่มี (คั่นด้วยจุลภาค)</label>
+                            <input type="text" id="productSizes" placeholder="38, 39, 40, 41, 42">
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-primary">➕ เพิ่มสินค้า</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อสินค้า</th>
+                                <th>แบรนด์</th>
+                                <th>ราคา</th>
+                                <th>สต็อก</th>
+                                <th>การจัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Stock Management -->
+            <section id="stock" class="admin-section">
+                <div class="admin-header">
+                    <h1>📈 จัดการสต็อก</h1>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="stockSearchInput" placeholder="ค้นหาสินค้า...">
+                    <button onclick="searchStock()">🔍 ค้นหา</button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อสินค้า</th>
+                                <th>แบรนด์</th>
+                                <th>สต็อกปัจจุบัน</th>
+                                <th>การจัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Management -->
+            <section id="orders" class="admin-section">
+                <div class="admin-header">
+                    <h1>📋 ดูคำสั่งซื้อ</h1>
+                </div>
+
+                <div class="search-bar">
+                    <select id="orderStatusFilter" onchange="filterOrders()">
+                        <option value="">ทั้งหมด</option>
+                        <option value="pending">รอดำเนินการ</option>
+                        <option value="completed">สำเร็จ</option>
+                        <option value="cancelled">ยกเลิก</option>
+                    </select>
+                    <input type="text" id="orderSearchInput" placeholder="ค้นหารหัสสั่งซื้อ...">
+                    <button onclick="searchOrders()">🔍 ค้นหา</button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>รหัสสั่งซื้อ</th>
+                                <th>ชื่อลูกค้า</th>
+                                <th>ยอดรวม</th>
+                                <th>สถานะ</th>
+                                <th>วันที่</th>
+                                <th>การจัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Management -->
+            <section id="users" class="admin-section">
+                <div class="admin-header">
+                    <h1>👥 ผู้ใช้งาน</h1>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="userSearchInput" placeholder="ค้นหาชื่อผู้ใช้...">
+                    <button onclick="searchUsers()">🔍 ค้นหา</button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- User logs: registrations & logins -->
+                <h3 style="margin-top:18px; margin-bottom:8px;">📝 บันทึกการสมัคร / เข้าสู่ระบบ</h3>
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เวลา</th>
+                                <th>การกระทำ</th>
+                                <th>ชื่อผู้ใช้</th>
+                                <th>ข้อมูลเพิ่มเติม</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userLogsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-order-overlay" id="orderModalOverlay" onclick="closeOrderModal()"></div>
+    <div class="modal-order" id="orderModal">
+        <span class="close-modal-order" onclick="closeOrderModal()">&times;</span>
+        <div id="orderDetailContent"></div>
+    </div>
+
+    <script>
+        // ตรวจสอบสถานะการล็อกอินก่อนที่จะโหลดสคริปต์หลัก
+        // เพื่อป้องกันการถูก redirect กลับไปหน้า login
+        document.addEventListener('DOMContentLoaded', function () {
+            // Prefer using localStorage.currentUser (JSON) and fall back to session flag for older behavior
+            const rawUser = localStorage.getItem('currentUser');
+            let isAdmin = false;
+
+            if (rawUser) {
+                try {
+                    const user = JSON.parse(rawUser);
+                    isAdmin = user && user.role === 'admin' && user.username === 'admin';
+                } catch (e) {
+                    // parsing failed, continue to fallback
+                }
+            }
+
+            if (!isAdmin) {
+                const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+                if (isLoggedIn !== 'true') {
+                    alert('กรุณาเข้าสู่ระบบก่อนใช้งาน');
+                    window.location.href = 'admin-login.html';
+                }
+            }
+
+            // Sidebar toggle
+            const sidebar = document.querySelector('.admin-sidebar');
+            const toggle = document.getElementById('sidebarToggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+
+            // Animate stat numbers when opening dashboard
+            function animateNumber(id, to) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                let start = 0;
+                const duration = 800;
+                const stepTime = 16;
+                const steps = Math.max(1, Math.floor(duration / stepTime));
+                const inc = (to - start) / steps;
+                let current = start;
+                const t = setInterval(() => {
+                    current += inc;
+                    el.textContent = Math.round(current).toLocaleString();
+                    if ((inc > 0 && current >= to) || (inc < 0 && current <= to)) {
+                        el.textContent = to.toLocaleString();
+                        clearInterval(t);
+                    }
+                }, stepTime);
+            }
+
+            // If loadDashboardStats exists, call it then animate values
+            try {
+                if (typeof loadDashboardStats === 'function') {
+                    loadDashboardStats();
+                }
+                // read values and animate
+                setTimeout(() => {
+                    const p = Number(document.getElementById('totalProducts')?.textContent.replace(/[^0-9]/g, '') || 0);
+                    const o = Number(document.getElementById('totalOrders')?.textContent.replace(/[^0-9]/g, '') || 0);
+                    const s = Number((document.getElementById('totalSales')?.textContent.replace(/[^0-9]/g, '') || 0));
+                    const u = Number(document.getElementById('totalUsers')?.textContent.replace(/[^0-9]/g, '') || 0);
+                    animateNumber('totalProducts', p);
+                    animateNumber('totalOrders', o);
+                    // sales may include currency; animate as number
+                    animateNumber('totalUsers', u);
+                    document.getElementById('totalSales').textContent = document.getElementById('totalSales').textContent;
+                }, 250);
+            } catch (e) { console.warn('dashboard animate error', e); }
+        });
+    </script>
+    <script src="notifications.js"></script>
+    <script src="users.js"></script>
+    <script src="admin.js"></script>
+    <script src="ui-effects.js"></script>
+</body>
+
+</html>

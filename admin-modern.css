@@ -1,0 +1,567 @@
+/* Admin Modern UI - Glassmorphism & Premium Design */
+/* Replaces inline styles from admin.html */
+
+/* =========================================
+   1. Layout & Core
+   ========================================= */
+body {
+    background: var(--bg, #0f1724);
+    /* Fallback to dark if var not present */
+    color: var(--text, #e6eef6);
+    font-family: 'Kanit', sans-serif;
+    overflow-x: hidden;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.08), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.08), transparent 40%);
+}
+
+/* =========================================
+   2. Sidebar (Glassy)
+   ========================================= */
+.admin-sidebar {
+    width: 280px;
+    background: rgba(11, 18, 32, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    text-shadow: 0 2px 10px rgba(124, 58, 237, 0.4);
+}
+
+.admin-menu {
+    list-style: none;
+    flex: 1;
+}
+
+.admin-menu li {
+    margin-bottom: 8px;
+}
+
+.admin-menu button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--muted, #94a3b8);
+    font-size: 16px;
+    cursor: pointer;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    font-family: 'Kanit', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.admin-menu button i {
+    width: 24px;
+    text-align: center;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.admin-menu button:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.admin-menu button.active {
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.15), rgba(79, 70, 229, 0.1));
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.2);
+}
+
+.admin-menu button.active i {
+    color: #a78bfa;
+    transform: scale(1.1);
+}
+
+.logout-btn {
+    margin-top: auto;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1)) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    color: #fca5a5 !important;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(220, 38, 38, 0.2)) !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Sidebar Collapsed State */
+.admin-sidebar.collapsed {
+    width: 88px;
+    padding: 24px 12px;
+}
+
+.admin-sidebar.collapsed .admin-logo span,
+/* Provided span exists inside logo or just text */
+.admin-sidebar.collapsed .admin-menu button span,
+.admin-sidebar.collapsed .admin-logo {
+    justify-content: center;
+}
+
+.admin-sidebar.collapsed .admin-logo {
+    font-size: 0;
+}
+
+/* Hide text hack */
+.admin-sidebar.collapsed .admin-logo::before {
+    content: '🏪';
+    font-size: 24px;
+}
+
+.admin-sidebar.collapsed .admin-menu button span {
+    display: none;
+}
+
+.admin-sidebar.collapsed .admin-menu button {
+    justify-content: center;
+    padding: 14px;
+}
+
+.admin-sidebar.collapsed .logout-btn {
+    font-size: 0;
+    justify-content: center;
+}
+
+.admin-sidebar.collapsed .logout-btn::before {
+    content: '🚪';
+    font-size: 18px;
+}
+
+/* =========================================
+   3. Main Content Area
+   ========================================= */
+.admin-main {
+    margin-left: 280px;
+    flex: 1;
+    padding: 32px 40px;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-sidebar.collapsed+.admin-main {
+    margin-left: 88px;
+}
+
+.admin-header {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(12px);
+    padding: 24px 32px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h1 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+/* Controls & Toggle */
+.sidebar-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   4. Dashboard Stats Cards
+   ========================================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.6));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    opacity: 0.8;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.stat-card h3 {
+    color: var(--muted, #94a3b8);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.stat-card .number {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* =========================================
+   5. Tables (Modern & Dark)
+   ========================================= */
+.data-table {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background: rgba(15, 23, 42, 0.6);
+    color: #fff;
+    padding: 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.status-completed {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* =========================================
+   6. Forms & Inputs
+   ========================================= */
+.form-card {
+    background: rgba(30, 41, 59, 0.4);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 40px;
+}
+
+.form-card h2 {
+    color: #fff;
+    margin-bottom: 32px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    background: rgba(15, 23, 42, 0.8);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Search Bar */
+.search-bar {
+    background: rgba(30, 41, 59, 0.4);
+    padding: 12px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    padding: 12px;
+    flex: 1;
+    color: #fff;
+    font-size: 15px;
+}
+
+.search-bar input:focus {
+    outline: none;
+}
+
+.search-bar select {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 16px;
+}
+
+/* =========================================
+   7. Buttons
+   ========================================= */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   8. Modals
+   ========================================= */
+.modal-order {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    padding: 24px;
+}
+
+.modal-order.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-order-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1999;
+}
+
+.modal-order-overlay.active {
+    display: block;
+}
+
+.close-modal-order {
+    color: #94a3b8;
+    transition: color 0.2s;
+}
+
+.close-modal-order:hover {
+    color: #fff;
+}
+
+/* =========================================
+   9. Responsive
+   ========================================= */
+@media (max-width: 900px) {
+    .admin-main {
+        margin-left: 0 !important;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,396 @@
+/* ==========================================
+   🧭 NAVBAR PREMIUM STYLES - BANKSHOP
+   CENTERED MENU VERSION
+   ========================================== */
+
+/* === Reset === */
+#navbar * {
+    box-sizing: border-box;
+}
+
+/* === Navbar Container === */
+#navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(7, 16, 40, 0.95) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.08);
+    padding: 0 15px !important;
+    /* Reduced padding */
+    height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center;
+}
+
+#navbar.scrolled {
+    background: rgba(4, 6, 21, 0.98) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* === Nav Container - 3 Column Layout === */
+.nav-container {
+    width: 100%;
+    max-width: 100% !important;
+    /* Use full width */
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center !important;
+    height: 100%;
+    gap: 20px;
+    padding: 0 10px;
+    /* Minimal padding inside container */
+}
+
+/* === Logo (Left) === */
+.logo {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px;
+    justify-self: start;
+    margin-right: auto;
+    /* Push everything else to the right/center */
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+.logo-icon::before {
+    content: '⚽';
+    font-size: 20px;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffd700 50%, #ff9500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* === Main Navigation Menu (Center) === */
+.nav-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+}
+
+.nav-menu li {
+    display: inline-block;
+}
+
+.nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-link i {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.nav-link:hover {
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.nav-link:hover i {
+    opacity: 1;
+}
+
+/* === Right Actions Area === */
+.nav-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px;
+    justify-self: end;
+}
+
+/* === Auth Section === */
+.nav-auth {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Fix visibility logic to respect JS style="display:none" */
+.nav-auth[style*="none"] {
+    display: none !important;
+}
+
+.nav-user {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px;
+    flex-wrap: nowrap !important;
+}
+
+.nav-user[style*="none"] {
+    display: none !important;
+}
+
+/* === Login Button === */
+.nav-login-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+/* === User Section (When Logged In) === */
+.nav-user {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px;
+    flex-wrap: nowrap !important;
+}
+
+.user-info {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 150, 0, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    color: #ffd700;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.user-info i {
+    font-size: 1.1rem;
+}
+
+/* Orders Button */
+.nav-orders-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(79, 70, 229, 0.15));
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    color: #c4b5fd;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-orders-btn:hover {
+    background: rgba(124, 58, 237, 0.3);
+    color: #ddd6fe;
+    transform: translateY(-2px);
+}
+
+/* Logout Button */
+.nav-logout-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.15));
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #fecaca;
+    transform: translateY(-2px);
+}
+
+/* === Admin Button === */
+#adminSection {
+    display: none;
+}
+
+#adminSection[style*="block"],
+#adminSection:not([style*="none"]) {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.nav-admin-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.nav-admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+}
+
+/* === Cart Button === */
+.nav-cart-btn {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 150, 0, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 12px;
+    color: #ffd700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-cart-btn:hover {
+    background: rgba(255, 215, 0, 0.25);
+    transform: scale(1.08);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+/* Hide old nav-links if still present */
+.nav-links {
+    display: none !important;
+}
+
+/* Hide notification icon completely */
+.notif-icon {
+    display: none !important;
+}
+
+#notificationArea {
+    display: none !important;
+}
+
+/* === Responsive === */
+@media (max-width: 1100px) {
+    .nav-container {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .nav-link {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .nav-link i {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) {
+    #navbar {
+        padding: 0 15px !important;
+    }
+
+    .nav-container {
+        grid-template-columns: auto auto;
+    }
+
+    .nav-menu {
+        display: none !important;
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .nav-orders-btn,
+    .nav-logout-btn {
+        padding: 8px 10px;
+    }
+
+    .nav-orders-btn span,
+    .nav-logout-btn span {
+        display: none;
+    }
+}
