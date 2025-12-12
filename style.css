@@ -1599,25 +1599,26 @@ footer::before {
         z-index: 2 !important;
     }
 
-    /* Promotions Section */
+    /* Promotions Section - Horizontal Scroll */
     .promotions-section {
         padding: 15px 10px !important;
-        margin-top: 0 !important;
-        position: relative !important;
-        z-index: 1 !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
     }
 
     .promo-container,
     .promo-list {
-        flex-direction: column !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
         gap: 10px !important;
     }
 
     .promo-item {
-        width: 100% !important;
-        min-width: unset !important;
-        padding: 12px 15px !important;
-        font-size: 13px !important;
+        flex-shrink: 0 !important;
+        min-width: 250px !important;
+        padding: 10px 15px !important;
+        font-size: 12px !important;
     }
 
     /* Recent Orders */
@@ -1717,5 +1718,53 @@ footer::before {
         right: 10px !important;
         left: 10px !important;
         max-width: calc(100% - 20px) !important;
+    }
+}
+
+/* Force Size Options Horizontal on Mobile */
+@media (max-width: 768px) {
+    .size-options {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        justify-content: center !important;
+    }
+
+    .size-option {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+    }
+
+    /* Filter Bar Horizontal Scroll */
+    .filter-bar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+        flex-shrink: 0 !important;
+    }
+
+    /* Hide scrollbars but keep scroll */
+    .promo-container::-webkit-scrollbar,
+    .promo-list::-webkit-scrollbar,
+    .filter-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .promo-container,
+    .promo-list,
+    .filter-bar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 }
