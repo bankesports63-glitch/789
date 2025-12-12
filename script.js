@@ -97,6 +97,7 @@ function displayProducts(productsToDisplay) {
             <div class="product-card" data-brand="${product.brand}">
                 <div class="product-clickable-area" onclick="showProductDetails(${product.id})">
                     ${product.tag ? `<div class="product-tag tag-${product.tag}">${product.tag}</div>` : ''}
+                    <div class="product-logo-overlay">⚽ BANKSHOP</div>
                     <img src="${product.image}" alt="${product.name}">
                     <p class="product-id">รหัสสินค้า: ${String(product.id).padStart(4, '0')}</p>
                     <h3>${product.name}</h3>
@@ -136,7 +137,8 @@ function showProductDetails(productId) {
     const stockText = (stock === null) ? 'ไม่ระบุ' : `${stock} คู่`;
 
     detailContent.innerHTML = `
-        <div class="product-detail-image">
+        <div class="product-detail-image" style="position:relative;">
+            <div class="product-logo-overlay">⚽ BANKSHOP</div>
             <img src="${product.image}" alt="${product.name}">
         </div>
         <div class="product-detail-info">
